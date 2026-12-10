@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Blok — Arsip Cerita</title>
+<meta name="description" content="Arsip canon serial The Blok karya Zero: karakter, sistem kekuatan, musuh, dan kronologi episode 1–1498.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#120F2A; --panel:#1C1840; --line:#2E2860; --text:#ECEAF5; --muted:#A9A3C4;
+  --glow:#8B7CFF; --blue:#5FB8FF; --scarf:#F2C230; --danger:#FF5C7A;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root{--bg:#F1EFFA;--panel:#FFFFFF;--line:#D9D4F0;--text:#1A1638;--muted:#5D5880;--glow:#5B48E8;--blue:#1E7FD0;--scarf:#B88A00;--danger:#D12A4C;color-scheme:light}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:400 17px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-family:"Russo One","Arial Black",sans-serif;font-weight:400;line-height:1.1}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--scarf);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* Hero: urutan opening episode 1 */
+.hero{min-height:92vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--glow) 28%,transparent),transparent 60%)}
+.ruins{position:absolute;inset:auto 0 0;height:38%;opacity:.5}
+.eyes{display:flex;gap:42px;justify-content:center;margin-bottom:28px}
+.eyes span{width:46px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 24px var(--glow),0 0 60px var(--blue);
+  opacity:0;animation:eye 1s .4s forwards}
+.logo{font-size:clamp(4rem,16vw,10rem);letter-spacing:.02em;opacity:0;animation:burst .9s 1.6s forwards;
+  text-shadow:0 0 40px var(--glow)}
+.scarf{display:block;width:min(340px,70%);height:10px;margin:18px auto 22px;background:var(--scarf);
+  transform:scaleX(0);animation:scarf .6s 2.3s forwards;border-radius:2px}
+.sub{color:var(--muted);opacity:0;animation:fade .6s 2.6s forwards}
+@keyframes eye{to{opacity:1}}
+@keyframes burst{0%{opacity:0;transform:scale(.6);filter:blur(12px)}60%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:none;filter:none}}
+@keyframes scarf{to{transform:scaleX(1)}}
+@keyframes fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.eyes span,.logo,.scarf,.sub{animation:none;opacity:1;transform:none}}
+
+nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:18px;overflow-x:auto;padding-block:12px;white-space:nowrap}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem}
+nav a:hover{color:var(--text)}
+
+section{padding:72px 0 8px}
+h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:24px}
+p.lead{color:var(--muted);max-width:62ch;margin-bottom:24px}
+
+/* Karakter */
+.chars{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.char{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:6px}
+.char.main{grid-column:1/-1;border-left:6px solid var(--scarf)}
+.char h3{font-size:1.5rem;margin-bottom:6px}
+.char ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.char li{font-size:.85rem;padding:3px 10px;border:1px solid var(--line);border-radius:20px}
+.hp{margin-top:14px;font-size:.9rem;color:var(--muted)}
+.bar{height:8px;background:var(--line);border-radius:4px;margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--glow))}
+.bar.foe i{background:var(--danger)}
+
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+.scale td:last-child{font-family:"Russo One",sans-serif;font-size:1.2rem}
+
+.timeline{list-style:none;border-left:3px solid var(--glow);padding-left:24px}
+.timeline li{position:relative;margin-bottom:26px}
+.timeline li::before{content:"";position:absolute;left:-33px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--scarf)}
+.timeline b{font-family:"Russo One",sans-serif;font-weight:400;font-size:1.3rem;display:block}
+
+.rules{padding-left:22px}
+.rules li{margin-bottom:8px}
+.missing{background:var(--panel);border:1px dashed var(--danger);padding:22px;border-radius:6px}
+.missing ul{padding-left:20px;margin:10px 0 14px}
+footer{text-align:center;padding:64px 0 48px;color:var(--muted)}
+footer strong{color:var(--scarf);font-family:"Russo One",sans-serif;font-weight:400}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="ruins" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor" opacity=".35" d="M0 100V60h20V40h14v22h16V30h10l6 12v58h10V50h22v20h14V20h18v34l8-6v52h12V44h20v26h16V36h12l8 14v50h14V58h24v42h12V28h16v30h18V48h20v52z"/>
+  </svg>
+  <div>
+    <div class="eyes" aria-hidden="true"><span></span><span></span></div>
+    <h1 class="logo">THE BLOK</h1>
+    <span class="scarf" aria-hidden="true"></span>
+    <p class="sub">Arsip canon lengkap · Karya Zero · Episode 1–1498</p>
+  </div>
+</header>
+
+<nav aria-label="Navigasi arsip">
+  <div class="wrap">
+    <a href="#karakter">Karakter</a><a href="#kekuatan">Sistem Kekuatan</a><a href="#musuh">Musuh</a>
+    <a href="#ultrax">Ultra X</a><a href="#rapid">Rapid</a><a href="#kronologi">Kronologi</a><a href="#canon">Aturan Canon</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="awal">
+    <h2>The Beginning</h2>
+    <p class="lead">Episode 1 dibuka di sebuah kota yang hancur. Blok muncul, matanya mulai bercahaya, auranya aktif. Ia mengangkat tangan, energi meledak, dan logo THE BLOK muncul.</p>
+    <p class="lead">Blok berambut hitam berantakan, bermata biru/ungu yang bercahaya, berpakaian hitam, dengan elemen mahkota dan syal kuning.</p>
+  </section>
+
+  <section id="karakter">
+    <h2>Karakter Utama</h2>
+    <div class="chars">
+      <article class="char main">
+        <h3>Blok</h3>
+        <p>Tokoh utama The Blok. Energi maksimal 1.000.</p>
+        <p class="hp">HP 50.000.000</p><div class="bar"><i style="width:92%"></i></div>
+        <ul><li>Punch</li><li>Gambling</li><li>Glitch</li><li>Ultra Instinct</li><li>Teleport</li><li>Future Knowledge</li><li>Flight</li></ul>
+        <p class="hp">Gambling: menang memakai 10 energi dan kekuatannya lebih besar; kalah memakai 300 energi dan kekuatannya lebih lemah.</p>
+      </article>
+      <article class="char">
+        <h3>Zero</h3><p>Bersenjata pisau merah. Energi maksimal 100.</p>
+        <p class="hp">HP 10.000.000</p><div class="bar"><i style="width:75%"></i></div>
+      </article>
+      <article class="char">
+        <h3>Zamrud</h3><p>Bersenjata pistol. Energi maksimal 100.</p>
+        <p class="hp">HP 999.000</p><div class="bar"><i style="width:50%"></i></div>
+      </article>
+      <article class="char">
+        <h3>Astro</h3><p>Pengendali gravitasi. Energi maksimal 100.</p>
+        <p class="hp">HP 9.000.000</p><div class="bar"><i style="width:74%"></i></div>
+        <ul><li>Gravity Push</li><li>Gravity Pull</li><li>Gravity Lift</li></ul>
+      </article>
+      <article class="char">
+        <h3>Portal</h3><p>Instingnya kuat, tetapi belum mencapai Ultra Instinct. Energi maksimal 100.</p>
+        <p class="hp">HP 99.000</p><div class="bar"><i style="width:25%"></i></div>
+        <ul><li>Admin Command (60 energi, sistem mirip JavaScript)</li><li>Teleportation</li></ul>
+      </article>
+    </div>
+    <p class="hp">Panjang bar HP memakai skala logaritmik agar semua karakter tetap terlihat.</p>
+  </section>
+
+  <section id="kekuatan">
+    <h2>Sistem Kekuatan</h2>
+    <table>
+      <tr><th>Aturan</th><th>Keterangan</th></tr>
+      <tr><td>Serangan biasa</td><td>0 energi</td></tr>
+      <tr><td>Skill</td><td>Memakai energi dan punya cooldown</td></tr>
+      <tr><td>Alat pengisi energi</td><td>Memulihkan energi sampai maksimum</td></tr>
+    </table>
+  </section>
+
+  <section id="musuh">
+    <h2>Musuh Besar</h2>
+    <div class="chars">
+      <article class="char">
+        <h3>Lightning</h3>
+        <p>Salah satu musuh utama Blok. Bisa berpindah ke tubuh lain dan membuat kembali tubuhnya, jadi kehancuran tubuh tidak selalu mengakhiri keberadaannya.</p>
+        <p class="hp">HP 100.000.000</p><div class="bar foe"><i style="width:100%"></i></div>
+      </article>
+      <article class="char">
+        <h3>Blade</h3>
+        <p>Kakak laki-laki Blok. Menggunakan pedang dan lebih kuat daripada Blok.</p>
+      </article>
+    </div>
+    <h3 style="margin-top:32px">Perbandingan kemenangan</h3>
+    <table class="scale">
+      <tr><th>Entitas</th><th>Kemenangan</th></tr>
+      <tr><td>Lightning</td><td>25</td></tr>
+      <tr><td>Blade</td><td>100</td></tr>
+      <tr><td>Ultra X</td><td>1.000</td></tr>
+    </table>
+  </section>
+
+  <section id="ultrax">
+    <h2>Ultra X</h2>
+    <p class="lead">Fusion dari Blok, Zero, Zamrud, Astro, dan Portal. Salah satu entitas terkuat dalam The Blok, dengan 1.000 kemenangan dalam sistem perbandingan.</p>
+  </section>
+
+  <section id="rapid">
+    <h2>Rapid / Apid</h2>
+    <p class="lead">Berasal dari Raphadel 2.0. Robot laki-laki yang bisa berubah menjadi manusia, dan bentuk manusianya perempuan. Dihancurkan Lightning di episode 729, lalu diperbaiki di episode 1498.</p>
+  </section>
+
+  <section id="kronologi">
+    <h2>Kronologi</h2>
+    <ol class="timeline">
+      <li><b>Episode 1</b>The Beginning</li>
+      <li><b>Episode 729</b>Lightning menghancurkan Raphadel 2.0</li>
+      <li><b>Episode 981</b>Materi cerita Lightning</li>
+      <li><b>Episode 1498</b>Raphadel 2.0 diperbaiki</li>
+    </ol>
+  </section>
+
+  <section id="canon">
+    <h2>Aturan Canon</h2>
+    <ol class="rules">
+      <li>Blok adalah karakter utama.</li>
+      <li>Zero, Zamrud, Astro, dan Portal adalah teman Blok.</li>
+      <li>Blade adalah kakak Blok.</li>
+      <li>Lightning adalah musuh besar.</li>
+      <li>Ultra X merupakan fusion lima karakter.</li>
+      <li>Sistem HP dan energi mengikuti statistik yang sudah ditentukan.</li>
+      <li>Rapid/Apid adalah Raphadel 2.0 yang diperbaiki.</li>
+    </ol>
+  </section>
+
+  <section id="belum-lengkap">
+    <div class="missing">
+      <h3>Arsip yang belum lengkap</h3>
+      <ul>
+        <li>Episode 2–728, 730–980, dan 982–1497</li>
+        <li>Dialog asli setiap episode</li>
+        <li>Pertarungan dan kejadian yang belum terdokumentasi</li>
+        <li>Asal-usul lengkap setiap karakter</li>
+        <li>Akhir cerita dan kelanjutan setelah episode 1498</li>
+      </ul>
+      <p>Arsip ini hanya memuat canon yang berhasil dikumpulkan. Bagian kosong tidak boleh diisi cerita karangan yang dianggap kejadian asli.</p>
+    </div>
+  </section>
+</main>
+
+<footer><strong>THE BLOK</strong><br>Created by Zero</footer>
+</body>
+</html>
